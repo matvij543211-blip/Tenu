@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>https://www.teni.ua - Завантаження ігор та програм безкоштовно</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- CSS стилі -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- FontAwesome для іконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 🔝 ШАПКА САЙТУ -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-top">
+                <!-- Логотип -->
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 class="site-title">https://www.teni.ua</h1>
+                        <p class="site-description">Завантаження ігор та програм безкоштовно</p>
+                    </div>
+                </div>
+                
+                <!-- Пошук -->
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Пошук ігор, програм...">
+                    <button onclick="searchGames()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <!-- Користувач -->
+                <div class="user-menu">
+                    <button class="btn-login" onclick="showLogin()">
+                        <i class="fas fa-user"></i> Увійти
+                    </button>
+                    <button class="btn-download" onclick="showAllGames()">
+                        <i class="fas fa-download"></i> Всі ігри
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Навігація -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Головна</a></li>
+                    <li><a href="#games"><i class="fas fa-gamepad"></i> Ігри</a></li>
+                    <li><a href="#categories"><i class="fas fa-th-large"></i> Категорії</a></li>
+                    <li><a href="#programs"><i class="fas fa-laptop-code"></i> Програми</a></li>
+                    <li><a href="#android"><i class="fas fa-mobile-alt"></i> Android</a></li>
+                    <li><a href="#top"><i class="fas fa-fire"></i> Топ-100</a></li>
+                    <li><a href="#news"><i class="fas fa-newspaper"></i> Новини</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> Про сайт</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 🎯 ГЕРОЙ БАНЕР -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Найкращі ігри та програми</h2>
+                <p>Безкоштовне завантаження без реєстрації та SMS</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">15,000+</span>
+                        <span class="stat-text">Ігор та програм</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">2.5M+</span>
+                        <span class="stat-text">Користувачів</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50M+</span>
+                        <span class="stat-text">Завантажень</span>
+                    </div>
+                </div>
+                <button class="btn-hero" onclick="showAllGames()">
+                    <i class="fas fa-rocket"></i> Почати завантаження
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎮 КАТЕГОРІЇ ІГОР -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-th-large"></i> Категорії ігор
+            </h2>
+            <div class="categories-grid" id="categoriesContainer">
+                <!-- Категорії завантажуються з JavaScript -->
+                <div class="loading">Завантаження категорій...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🏆 ПОПУЛЯРНІ ІГРИ -->
+    <section class="games-section" id="games">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-fire"></i> Популярні ігри
+                </h2>
+                <div class="section-controls">
+                    <button class="btn-filter active" onclick="filterGames('all')">Всі</button>
+                    <button class="btn-filter" onclick="filterGames('new')">Нові</button>
+                    <button class="btn-filter" onclick="filterGames('top')">Топ</button>
+                    <button class="btn-filter" onclick="filterGames('popular')">Популярні</button>
+                </div>
+            </div>
+            
+            <div class="games-grid" id="gamesContainer">
+                <!-- Ігри завантажуються з JavaScript -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Завантаження ігор...</p>
+                </div>
+            </div>
+            
+            <div class="load-more">
+                <button class="btn-load-more" onclick="loadMoreGames()">
+                    <i class="fas fa-plus"></i> Показати більше ігор
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📊 СТАТИСТИКА -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Сьогодні завантажено</h3>
+                        <p class="stat-number" id="todayDownloads">1,247</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Онлайн користувачів</h3>
+                        <p class="stat-number" id="onlineUsers">384</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Середній рейтинг</h3>
+                        <p class="stat-number" id="averageRating">4.7</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Час роботи сайту</h3>
+                        <p class="stat-number" id="uptime">99.8%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📱 ПРОГРАМИ ТА ДОДАТКИ -->
+    <section class="programs-section" id="programs">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-laptop-code"></i> Популярні програми
+            </h2>
+            <div class="programs-grid" id="programsContainer">
+                <!-- Програми завантажуються з JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 📝 ФУТЕР -->
+    <footer class="site-footer" id="about">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>https://www.teni.ua</h3>
+                    <p>Лідер у сфері безкоштовного завантаження ігор та програм. Без реєстрації, без SMS, без прихованих платежів.</p>
+                    <p class="official-name">
+                        <strong>Офіційна назва:</strong><br>
+                        <span class="url">https://www.teni.ua</span>
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Навігація</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Головна</a></li>
+                        <li><a href="#games"><i class="fas fa-chevron-right"></i> Ігри</a></li>
+                        <li><a href="#programs"><i class="fas fa-chevron-right"></i> Програми</a></li>
+                        <li><a href="#android"><i class="fas fa-chevron-right"></i> Android</a></li>
+                        <li><a href="#top"><i class="fas fa-chevron-right"></i> Топ завантажень</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Інформація</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Про сайт</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Контакти</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Правила</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Допомога</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Контакти</h3>
+                    <p><i class="fas fa-envelope"></i> contact@teni.ua</p>
+                    <p><i class="fas fa-clock"></i> Підтримка 24/7</p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-btn discord"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-btn youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-btn viber"><i class="fab fa-viber"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 <strong>https://www.teni.ua</strong> - Всі права захищені.</p>
+                    <p>Офіційна назва сайту: <strong>https://www.teni.ua</strong></p>
+                </div>
+                <div class="footer-stats">
+                    <span><i class="fas fa-eye"></i> 1,247 онлайн</span>
+                    <span><i class="fas fa-server"></i> Сервер: 192.168.1.102:2221</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🔙 КНОПКА НАВЕРХ -->
+    <button class="scroll-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ⚡ ПОВІДОМЛЕННЯ -->
+    <div id="notification" class="notification"></div>
+
+    <!-- 🔒 МОДАЛЬНЕ ВІКНО ЛОГІН -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLogin()">&times;</span>
+            <h2><i class="fas fa-user"></i> Вхід до системи</h2>
+            <form id="loginForm">
+                <input type="text" placeholder="Логін або Email" required>
+                <input type="password" placeholder="Пароль" required>
+                <button type="submit" class="btn-submit">Увійти</button>
+            </form>
+            <p class="modal-footer">
+                Немає акаунта? <a href="#">Зареєструватися</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- 📄 ПОВІДОМЛЕННЯ ПРО COOKIES -->
+    <div id="cookieConsent" class="cookie-consent">
+        <p>Ми використовуємо cookies для покращення роботи сайту. 
+           <a href="#">Детальніше</a></p>
+        <button onclick="acceptCookies()">Прийняти</button>
+    </div>
+
+    <!-- 📦 JavaScript файли -->
+    <script src="script.js"></script>
+    
+    <!-- 🚀 ОСНОВНИЙ СКРИПТ -->
+    <script>
+    // ======================
+    // ОСНОВНІ КОНФІГУРАЦІЇ FTP
+    // ======================
+    const FTP_CONFIG = {
+        host: '192.168.1.102',
+        port: 2221,
+        user: 'android',
+        password: 'android',
+        secure: false, // false для FTP, true для FTPS
+        secureOptions: null
+    };
+
+    // Для браузера використовуємо проксі через PHP
+    const PHP_PROXY_URL = 'ftp_proxy.php';
+    let currentGames = [];
+    let currentPrograms = [];
+
+    // ======================
+    // 1. ФУНКЦІЇ ДЛЯ РОБОТИ З FTP
+    // ======================
+    
+    // Отримати список файлів з FTP через PHP проксі
+    async function getFTPFileList(path = '/') {
+        try {
+            const response = await fetch(`${PHP_PROXY_URL}?action=list&path=${encodeURIComponent(path)}`);
+            if (!response.ok) throw new Error('Помилка отримання списку файлів');
+            const data = await response.json();
+            return data.success ? data.files : [];
+        } catch (error) {
+            console.error('Помилка FTP:', error);
+            showNotification('Помилка підключення до сервера', 'error');
+            return [];
+        }
+    }
+
+    // Завантажити файл з FTP
+    async function downloadFromFTP(filePath) {
+        try {
+            // Створюємо тимчасове посилання для завантаження
+            const downloadUrl = `${PHP_PROXY_URL}?action=download&path=${encodeURIComponent(filePath)}`;
+            
+            // Створюємо тимчасовий елемент для завантаження
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = filePath.split('/').pop();
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            // Оновити статистику завантажень
+            updateDownloadStats();
+            showNotification('Завантаження розпочато!', 'success');
+        } catch (error) {
+            console.error('Помилка завантаження:', error);
+            showNotification('Помилка завантаження файлу', 'error');
+        }
+    }
+
+    // ======================
+    // 2. ЗАВАНТАЖИТИ ІГРИ З FTP
+    // ======================
+    async function loadGamesFromFTP() {
+        showLoading('gamesContainer', true);
+        
+        try {
+            // Отримуємо список файлів з папки /games або кореня
+            const files = await getFTPFileList('/games');
+            
+            if (files.length === 0) {
+                // Якщо папки games немає, шукаємо у корені
+                const rootFiles = await getFTPFileList('/');
+                const gameFiles = rootFiles.filter(file => 
+                    file.name.toLowerCase().endsWith('.exe') || 
+                    file.name.toLowerCase().endsWith('.zip') ||
+                    file.name.toLowerCase().endsWith('.rar') ||
+                    file.name.toLowerCase().endsWith('.apk') ||
+                    file.name.includes('game') ||
+                    file.name.includes('игра')
+                );
+                currentGames = formatGameFiles(gameFiles);
+            } else {
+                currentGames = formatGameFiles(files);
+            }
+            
+            displayGames(currentGames);
+            updateCategories(currentGames);
+            showNotification(`Завантажено ${currentGames.length} ігор`, 'success');
+        } catch (error) {
+            console.error('Помилка завантаження ігор:', error);
+            showTestGames();
+        } finally {
+            showLoading('gamesContainer', false);
+        }
+    }
+
+    // Форматувати файли в об'єкти ігор
+    function formatGameFiles(files) {
+        const categories = {
+            'exe': 'Windows',
+            'zip': 'Архіви',
+            'rar': 'Архіви',
+            'apk': 'Android',
+            'iso': 'Дисковий образ'
+        };
+        
+        return files.map((file, index) => {
+            const extension = file.name.split('.').pop().toLowerCase();
+            const sizeMB = file.size ? (file.size / (1024*1024)).toFixed(1) + ' MB' : 'Невідомо';
+            
+            return {
+                id: index + 1,
+                title: file.name.replace(/\.[^/.]+$/, "").replace(/_/g, ' '),
+                category: categories[extension] || 'Інше',
+                size: sizeMB,
+                downloads: Math.floor(Math.random() * 5000) + 100,
+                rating: (Math.random() * 1 + 4).toFixed(1),
+                filePath: file.path || '/' + file.name,
+                extension: extension,
+                date: file.date || new Date().toLocaleDateString()
+            };
+        });
+    }
+
+    // ======================
+    // 3. ЗАВАНТАЖИТИ ПРОГРАМИ З FTP
+    // ======================
+    async function loadProgramsFromFTP() {
+        try {
+            const files = await getFTPFileList('/programs');
+            
+            if (files.length === 0) {
+                // Шукаємо програми у корені
+                const rootFiles = await getFTPFileList('/');
+                const programFiles = rootFiles.filter(file => 
+                    file.name.toLowerCase().includes('soft') ||
+                    file.name.toLowerCase().includes('программа') ||
+                    file.name.toLowerCase().includes('utility') ||
+                    file.name.toLowerCase().endsWith('.msi') ||
+                    file.name.toLowerCase().endsWith('.dmg')
+                );
+                currentPrograms = formatProgramFiles(programFiles);
+            } else {
+                currentPrograms = formatProgramFiles(files);
+            }
+            
+            displayPrograms(currentPrograms);
+        } catch (error) {
+            console.error('Помилка завантаження програм:', error);
+        }
+    }
+
+    // Форматувати файли в об'єкти програм
+    function formatProgramFiles(files) {
+        return files.map((file, index) => ({
+            id: index + 1001,
+            title: file.name.replace(/\.[^/.]+$/, "").replace(/_/g, ' '),
+            description: 'Корисна програма для вашого ПК',
+            size: file.size ? (file.size / (1024*1024)).toFixed(1) + ' MB' : 'Невідомо',
+            downloads: Math.floor(Math.random() * 3000) + 100,
+            filePath: file.path || '/' + file.name,
+            category: 'Програми'
+        }));
+    }
+
+    // ======================
+    // 4. ВІДОБРАЖЕННЯ ІГОР НА СТОРІНЦІ
+    // ======================
+    function displayGames(games) {
+        const container = document.getElementById('gamesContainer');
+        if (!container) return;
+        
+        if (games.length === 0) {
+            container.innerHTML = '<div class="no-results"><p>Ігри не знайдені</p></div>';
+            return;
+        }
+        
+        let html = '';
+        games.forEach(game => {
+            html += `
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <span class="game-category">${game.category}</span>
+                        <span class="game-rating">
+                            <i class="fas fa-star"></i> ${game.rating}
+                        </span>
+                    </div>
+                    <div class="game-card-body">
+                        <h3 class="game-title">${game.title}</h3>
+                        <div class="game-meta">
+                            <span><i class="fas fa-hdd"></i> ${game.size}</span>
+                            <span><i class="fas fa-download"></i> ${game.downloads.toLocaleString()}</span>
+                            <span>
